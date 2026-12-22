@@ -1,3 +1,4 @@
+import { Cloud } from 'lucide-react';
 import React from 'react';
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
@@ -195,6 +196,7 @@ export const renderTechIcon = (iconType: string, className = "w-7 h-7") => {
     case 'mongodb': return <MongoDbLogo className={className} />;
     case 'redis': return <RedisLogo className={className} />;
     case 'docker': return <DockerLogo className={className} />;
+    case 'aws': return <Cloud className={className} />;
     case 'kubernetes': return <KubernetesLogo className={className} />;
     case 'git': return <GitLogo className={className} />;
     default: return null;

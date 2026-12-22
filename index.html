@@ -1,10 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Mohammed Sinan — Software Developer · Full-Stack Developer</title>
-    <meta name="description" content="Portfolio of Mohammed Sinan, Computer Science Engineering student focused on software development, full-stack systems, and practical technology." />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Mohammed Sinan — Aspiring Software Engineer</title>
+    <meta
+      name="description"
+      content="Explore Mohammed Sinan’s work in Kubernetes deployments, API mocking and accessible learning tools. View source code, try live demos or download his résumé."
+    />
     <meta name="author" content="Mohammed Sinan" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://mdsinan09.dpdns.org/" />
@@ -13,21 +19,42 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mdsinan09.dpdns.org/" />
     <meta property="og:site_name" content="Mohammed Sinan Portfolio" />
-    <meta property="og:title" content="Mohammed Sinan — Software Developer · Full-Stack Developer" />
-    <meta property="og:description" content="Portfolio of Mohammed Sinan, Computer Science Engineering student focused on software development, full-stack systems, and practical technology." />
-    <meta property="og:image" content="https://mdsinan09.dpdns.org/og-image.jpg" />
+    <meta
+      property="og:title"
+      content="Mohammed Sinan — Aspiring Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Explore Mohammed Sinan’s work in Kubernetes deployments, API mocking and accessible learning tools. View source code, try live demos or download his résumé."
+    />
+    <meta
+      property="og:image"
+      content="https://mdsinan09.dpdns.org/og-image.jpg"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mohammed Sinan — Software Developer Portfolio Preview" />
+    <meta
+      property="og:image:alt"
+      content="Mohammed Sinan — Software Developer Portfolio Preview"
+    />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@mdsinan09" />
     <meta name="twitter:creator" content="@mdsinan09" />
     <meta name="twitter:url" content="https://mdsinan09.dpdns.org/" />
-    <meta name="twitter:title" content="Mohammed Sinan — Software Developer · Full-Stack Developer" />
-    <meta name="twitter:description" content="Portfolio of Mohammed Sinan, Computer Science Engineering student focused on software development, full-stack systems, and practical technology." />
-    <meta name="twitter:image" content="https://mdsinan09.dpdns.org/og-image.jpg" />
+    <meta
+      name="twitter:title"
+      content="Mohammed Sinan — Aspiring Software Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore Mohammed Sinan’s work in Kubernetes deployments, API mocking and accessible learning tools. View source code, try live demos or download his résumé."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mdsinan09.dpdns.org/og-image.jpg"
+    />
 
     <!-- Schema.org Person Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -37,7 +64,7 @@
         "name": "Mohammed Sinan",
         "url": "https://mdsinan09.dpdns.org/",
         "image": "https://mdsinan09.dpdns.org/images/portrait.png",
-        "jobTitle": "Software Developer · Full-Stack Developer",
+        "jobTitle": "Aspiring Software Engineer",
         "description": "Computer Science Engineering student focused on software development, full-stack systems, and practical technology.",
         "sameAs": [
           "https://github.com/Mdsinan09",
@@ -60,16 +87,29 @@
         ]
       }
     </script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='sans-serif' font-weight='bold' fill='%23121314'>S</text></svg>" />
+
+    <link
+      rel="preload"
+      href="/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      const root = document.documentElement;
+      try {
+        root.dataset.preference = localStorage.getItem("theme") || "system";
+      } catch {}
+      root.dataset.theme =
+        root.dataset.preference === "system" || !root.dataset.preference
+          ? matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : root.dataset.preference;
+    </script>
+    <link rel="icon" href="/mark.svg" />
   </head>
-  <body class="bg-[#faf9f6] text-[#121314] antialiased selection:bg-[#e0e7ff] selection:text-[#312e81]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
