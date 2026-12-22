@@ -11,6 +11,11 @@ const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 for (const [path, file] of Object.entries(files)) {
   const html = readFileSync("dist/" + file, "utf8");
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, path);
+  const image = html.match(/property="og:image"\s+content="([^"]+)"/)?.[1];
+  assert.equal(new URL(image).origin, site);
+  assert.match(image, /\/portfolio-[a-f0-9]{12}\.jpg$/);
+  assert.deepEqual(readFileSync("dist"+new URL(image).pathname),readFileSync("public/og-image.jpg"));
+  assert.equal(html.match(/name="twitter:image"\s+content="([^"]+)"/)?.[1],image);
   if (path != "/404") {
     assert.ok(
       html.includes('rel="canonical" href="' + site + path + '"'),

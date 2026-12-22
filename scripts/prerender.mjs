@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -19,7 +20,12 @@ try {
   const { App, pages } = await import(
     pathToFileURL(resolve(temp, "app.mjs")).href
   );
-  const html = await readFile("dist/index.html", "utf8");
+  // Preserve old image links while giving new shares a content-specific URL.
+  const image = await readFile("dist/og-image.jpg");
+  const version = createHash("sha256").update(image).digest("hex").slice(0, 12);
+  const filename = `portfolio-${version}.jpg`;
+  await writeFile("dist/" + filename, image);
+  const html = (await readFile("dist/index.html", "utf8")).replaceAll("/og-image.jpg", "/" + filename);
   const marker = '<div id="root"></div>';
   if (!html.includes(marker)) throw new Error("Missing React root");
   const origin = "https://mdsinan09.dpdns.org";
