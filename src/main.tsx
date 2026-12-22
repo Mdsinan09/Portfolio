@@ -1,3 +1,4 @@
+import { pageAt } from "./data/pages";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Analytics } from "@vercel/analytics/react";
@@ -7,7 +8,7 @@ import "./index.css";
 const root = document.getElementById("root")!;
 const page = (
   <React.StrictMode>
-    <App />
+    <App page={pageAt(location.pathname)} />
     {!["localhost", "127.0.0.1"].includes(location.hostname) && <Analytics />}
   </React.StrictMode>
 );

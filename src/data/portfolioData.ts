@@ -8,6 +8,7 @@ export interface Project {
   technologies: string[];
   repoUrl: string;
   liveUrl?: string;
+  topics: string[];
 }
 
 export interface Skill {
@@ -44,6 +45,7 @@ export const PERSONAL_INFO = {
 export const PROJECTS: Project[] = [
   {
     id: "cloud-platform",
+    topics: ["Cloud & DevOps"],
     number: "01",
     category: "Cloud & DevOps",
     title: "Multi-region deployment platform",
@@ -63,6 +65,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "api-testing",
+    topics: ["Web development", "AI & ML"],
     number: "02",
     category: "Developer tools",
     title: "AI-powered API testing & mocking",
@@ -83,6 +86,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "assistive-tutor",
+    topics: ["AI & ML", "Accessibility"],
     number: "03",
     category: "Accessibility & AI",
     title: "AI tutor for visually impaired students",
@@ -94,9 +98,61 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Mdsinan09/AI-Assistive-Tutor",
     liveUrl: "https://ai-assistive-tutor.vercel.app/",
   },
+  {
+    id: "synclab",
+    number: "04",
+    category: "Collaboration",
+    topics: ["Web development"],
+    title: "SyncLab collaborative IDE",
+    shortDescription:
+      "Teams edit, run and review code together in a shared browser workspace.",
+    fullDescription:
+      "Monaco provides the code editor. React handles the workspace and Docker packages the environment for deployment.",
+    technologies: ["React", "Monaco", "Docker"],
+    repoUrl: "https://github.com/Mdsinan09/collab-code-editor",
+  },
+  {
+    id: "inbox",
+    number: "05",
+    category: "Natural language processing",
+    topics: ["AI & ML", "Web development"],
+    title: "Smart email assistant",
+    shortDescription:
+      "Classify incoming messages by content using a machine learning model.",
+    fullDescription:
+      "The React interface sends email text to a Python model through a FastAPI endpoint and presents the predicted category.",
+    technologies: ["Python", "FastAPI", "React"],
+    repoUrl: "https://github.com/Mdsinan09/email-assistant",
+  },
+  {
+    id: "avefold",
+    number: "06",
+    category: "Interface design",
+    topics: ["Web development"],
+    title: "AveFold profile card",
+    shortDescription:
+      "A compact personal profile that visitors can share or save to their contacts.",
+    fullDescription:
+      "The profile combines a résumé, project summaries and a downloadable contact card in a single responsive HTML file.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    repoUrl: "https://github.com/Mdsinan09/avefold-profile-card",
+    liveUrl: "https://avefold-profile-card-vert.vercel.app/",
+  },
 ];
 
 export const SKILLS: Skill[] = [
+  {
+    name: "OpenCV",
+    category: "Computer vision",
+    color: "#3776AB",
+    iconType: "opencv",
+  },
+  {
+    name: "Tesseract OCR",
+    category: "Text recognition",
+    color: "#3776AB",
+    iconType: "ocr",
+  },
   { name: "AWS", category: "EC2, S3, RDS", color: "#ffb53f", iconType: "aws" },
   {
     name: "Python",
@@ -217,4 +273,61 @@ export const CERTIFICATIONS = [
     "Deloitte · Data Analytics",
     "I analysed data as part of a forensic technology investigation.",
   ],
+];
+
+export interface Credential {
+  title: string;
+  issuer: string;
+  date: string;
+  kind: string;
+  notes?: string;
+  url?: string;
+  image?: string;
+}
+export const credentials: Credential[] = [
+  {
+    title: "Oracle Cloud Infrastructure Certified Architect Associate",
+    issuer: "Oracle",
+    date: "2026-12-02",
+    kind: "Professional certifications",
+    notes: "Valid through 2 December 2028.",
+  },
+  {
+    title: "AWS Cloud Practitioner Essentials",
+    issuer: "AWS Training and Certification",
+    date: "2026-12-01",
+    kind: "Course completions",
+  },
+  {
+    title: "Artificial Intelligence Fundamentals",
+    issuer: "IBM SkillsBuild",
+    date: "2024-09-14",
+    kind: "Digital badges",
+    url: "https://www.credly.com/badges/57751397-b844-4446-a8db-9e42cdc08723",
+  },
+  ...CERTIFICATIONS.map(([name, notes], i) => {
+    const [issuer, title] = name.split(" · ");
+    return {
+      issuer: issuer + " · Forage",
+      title,
+      notes,
+      kind: "Forage job simulations",
+      date: ["2026-07-23", "2026-07-04", "2026-07-21"][i],
+    };
+  }),
+  ...[
+    ["Learning CUDA 10 Programming", "2026-10-29"],
+    ["Cloud Computing Fundamentals: Security", "2026-04-30"],
+    ["HandsOn Problem Solving for Machine Learning", "2026-04-09"],
+    ["Network Fundamentals 101", "2025-09-22"],
+    ["Java OOPs Concepts", "2024-09-13"],
+    ["Design Thinking", "2026-03-26"],
+    ["2D Animation Course", "2026-09-07"],
+    ["Sustainability: Waste Reduction", "2026-10-19"],
+  ].map(([title, date]) => ({
+    title,
+    date,
+    kind: "Course completions",
+    issuer: "Infosys Springboard",
+  })),
 ];

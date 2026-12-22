@@ -1,4 +1,4 @@
-import { CERTIFICATIONS, PERSONAL_INFO as me } from "../data/portfolioData";
+import { PERSONAL_INFO as me } from "../data/portfolioData";
 export function About() {
   return (
     <section className="split" id="about">
@@ -17,14 +17,6 @@ export function About() {
         </p>
         <h3>{me.education.degree}</h3>
         <p>KS Institute of Technology · {me.education.period}</p>
-        <h3>Certifications</h3>
-        <p>Forage job simulations · 2026</p>
-        {CERTIFICATIONS.map(([name, experience]) => (
-          <details key={name}>
-            <summary>{name}</summary>
-            <p>{experience}</p>
-          </details>
-        ))}
       </div>
     </section>
   );

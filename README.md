@@ -1,9 +1,9 @@
 # Mohammed Sinan — Portfolio
 
 [Visit Mohammed Sinan’s portfolio (mdsinan09)](https://mdsinan09.dpdns.org/)
-Single-page React 18 site built with TypeScript, Vite and Tailwind CSS.
+Prerendered React 18 site built with TypeScript, Vite and Tailwind CSS.
 
-Run `npm ci` and `npm run dev` for development. Run `npm run build` for type checking and production assets, then `npm run preview` to review the build. There are no dedicated lint or test scripts.
+Run `npm ci` and `npm run dev` for development. Run `npm run build` for type checking and production assets, then `npm run preview` to review the build. Run `npm run lint` for strict TypeScript checks and `npm test` after building to verify headings, local paths, anchors and sitemap coverage.
 
 ## Updating the site
 
@@ -16,3 +16,11 @@ Run `npm ci` and `npm run dev` for development. Run `npm run build` for type che
 Use a branch preview to check the mobile menu, keyboard navigation, project disclosures, external links, résumé download and clipboard feedback before merging.
 
 The production build uses `scripts/prerender.mjs` to render the React page into `dist/index.html` for crawlers and visitors without JavaScript. Keep browser-only APIs in event handlers or effects so the initial render also works in Node.
+
+## Galleries and deployment
+
+- The first three entries of PROJECTS appear on the homepage. Topics generate filters. Use stable IDs for links like `/projects#synclab`. The full gallery shows all six projects.
+- The first four credentials appear on the homepage. Use YYYY-MM-DD for issue dates. Set kind to the appropriate category. Only add verified items. Add a public verification URL via `url` or a publication-safe image via `image` to enable a dialog. Never commit personal paperwork or verification codes.
+- Public GitHub activity uses a 15-minute browser cache of selected events from up to 100 public events. The chart is a sample, not a total commit count. No personal access token is required.
+- Page paths and titles are in `src/data/pages.ts`. When adding a page update App, the sitemap, preview routing and the build checks together. Vercel serves the generated index files and 404.html.
+- Check the branch deployment before merging. Keep production DNS and the canonical hostname unchanged.

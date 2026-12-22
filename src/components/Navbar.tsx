@@ -44,7 +44,7 @@ export function Navbar() {
         Skip to content
       </a>
       <div className="wrap bar">
-        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+        <a className="brand" href="/" onClick={() => setOpen(false)}>
           MS<span>.</span>
         </a>
         <button
@@ -62,10 +62,11 @@ export function Navbar() {
           className={open ? "expanded" : ""}
           onClick={() => setOpen(false)}
         >
-          <a href="#work">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#about">About</a>
-          <a className="mobile-contact" href="#contact">
+          <a href="/projects">Projects</a>
+          <a href="/credentials">Credentials</a>
+          <a href="/#skills">Skills</a>
+          <a href="/#about">About</a>
+          <a className="mobile-contact" href="/#contact">
             Contact
           </a>
         </nav>
@@ -91,7 +92,7 @@ export function Navbar() {
             <Sun />
           )}
         </button>
-        <a href="#contact" className="pill ink">
+        <a href="/#contact" className="pill ink">
           Get in touch <ArrowUpRight />
         </a>
       </div>
