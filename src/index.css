@@ -506,8 +506,7 @@ footer {
 .filters,
 .tools,
 .folio,
-.event,
-.heat {
+.event {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -572,7 +571,7 @@ footer {
 .inbox {
   background-color: #ffb29f;
 }
-.avefold {
+.humanpose {
   background-color: #d8dc82;
 }
 .print div {
@@ -646,15 +645,6 @@ dialog img {
   max-height: 75vh;
   object-fit: contain;
 }
-.heat {
-  margin: 18px 0;
-  gap: 4px;
-}
-.heat span {
-  flex: 1;
-  aspect-ratio: 1;
-  border-radius: 3px;
-}
 .event {
   width: 100%;
   border-top: 1px solid var(--line);
@@ -688,9 +678,6 @@ dialog img {
   }
   .record {
     gap: 10px;
-  }
-  .heat {
-    gap: 2px;
   }
 }
 .skillset + .skillset {
@@ -776,5 +763,102 @@ body:has(dialog[open]) {
   dialog {
     padding: 8px;
     max-width: 98vw;
+  }
+}
+.calendar {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(12px, 2vw, 24px);
+  margin: 26px 0 36px;
+  background: var(--paper);
+}
+.calendar label {
+  font-weight: 650;
+}
+.calendar select {
+  background: var(--bg);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.calendar p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.calendar-scroll {
+  overflow-x: auto;
+  padding: 6px 3px;
+  margin: 12px 0;
+}
+.weeks {
+  display: grid;
+  min-width: 790px;
+  gap: 4px;
+  font:
+    12px Inter,
+    sans-serif;
+  align-items: center;
+  color: var(--muted);
+}
+.weeks span {
+  width: max-content;
+}
+.day,
+.calendar-key i {
+  border-radius: 3px;
+  aspect-ratio: 1;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+.day:hover,
+.day:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+.level0 {
+  background: var(--line);
+}
+.level1 {
+  background: #ffe39b;
+}
+.level2 {
+  background: #ffbf38;
+}
+.level3 {
+  background: #e48a0a;
+}
+.level4 {
+  background: #a34d03;
+}
+[data-theme="dark"] .level1 {
+  background: #845013;
+}
+[data-theme="dark"] .level2 {
+  background: #c78113;
+}
+[data-theme="dark"] .level3 {
+  background: #ffb63e;
+}
+[data-theme="dark"] .level4 {
+  background: #ffe7a5;
+}
+.calendar-key {
+  font-size: 13px;
+  color: var(--muted);
+}
+.calendar-key div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.calendar-key i {
+  width: 13px;
+}
+@media (max-width: 700px) {
+  .weeks {
+    min-width: 1100px;
   }
 }

@@ -23,7 +23,7 @@ export function Credentials({ archive = false }) {
           (a, b) =>
             a.date.localeCompare(b.date) * (order === "Newest" ? -1 : 1),
         )
-    : credentials.slice(0, 4);
+    : credentials.filter((c) => c.featured);
   return (
     <section className={archive ? "catalog" : "split"} id="credentials">
       {archive ? (

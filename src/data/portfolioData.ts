@@ -125,18 +125,17 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Mdsinan09/email-assistant",
   },
   {
-    id: "avefold",
+    id: "humanpose",
     number: "06",
-    category: "Interface design",
-    topics: ["Web development"],
-    title: "AveFold profile card",
+    category: "Computer vision",
+    topics: ["AI & ML", "Web development"],
+    title: "HumanPose exercise analysis",
     shortDescription:
-      "A compact personal profile that visitors can share or save to their contacts.",
+      "Upload a photo or video to check exercise form and get feedback on movements such as squats.",
     fullDescription:
-      "The profile combines a résumé, project summaries and a downloadable contact card in a single responsive HTML file.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    repoUrl: "https://github.com/Mdsinan09/avefold-profile-card",
-    liveUrl: "https://avefold-profile-card-vert.vercel.app/",
+      "OpenCV reads each frame and MediaPipe locates body landmarks. A FastAPI service returns pose scores and feedback to the React interface.",
+    technologies: ["MediaPipe", "OpenCV", "FastAPI", "React", "TypeScript"],
+    repoUrl: "https://github.com/Mdsinan09/HumanPose",
   },
 ];
 
@@ -268,6 +267,7 @@ export interface Credential {
   notes?: string;
   url?: string;
   image?: string;
+  featured?: boolean;
   doi?: string;
 }
 export const credentials: Credential[] = [
@@ -285,6 +285,7 @@ export const credentials: Credential[] = [
   },
   {
     image: "oracle",
+    featured: true,
     title: "Oracle Cloud Infrastructure Certified Architect Associate",
     issuer: "Oracle",
     date: "2026-12-02",
@@ -293,6 +294,7 @@ export const credentials: Credential[] = [
   },
   {
     image: "aws",
+    featured: true,
     title: "AWS Cloud Practitioner Essentials",
     issuer: "AWS Training and Certification",
     date: "2026-12-01",
@@ -300,6 +302,7 @@ export const credentials: Credential[] = [
   },
   {
     image: "ibm",
+    featured: true,
     title: "Artificial Intelligence Fundamentals",
     issuer: "IBM SkillsBuild",
     date: "2024-09-14",
@@ -358,15 +361,20 @@ export const credentials: Credential[] = [
     notes: "I analysed data as part of a forensic technology investigation.",
   },
   ...[
-    ["Learning CUDA 10 Programming", "2026-10-29"],
-    ["Cloud Computing Fundamentals: Security", "2026-04-30"],
-    ["HandsOn Problem Solving for Machine Learning", "2026-04-09"],
-    ["Network Fundamentals 101", "2025-09-22"],
-    ["Java OOPs Concepts", "2024-09-13"],
-    ["Design Thinking", "2026-03-26"],
-    ["2D Animation Course", "2026-09-07"],
-    ["Sustainability: Waste Reduction", "2026-10-19"],
-  ].map(([title, date]) => ({
+    ["Learning CUDA 10 Programming", "2026-10-29", "infosys-cuda"],
+    ["Cloud Computing Fundamentals: Security", "2026-04-30", "infosys-cloud"],
+    [
+      "HandsOn Problem Solving for Machine Learning",
+      "2026-04-09",
+      "infosys-ml",
+    ],
+    ["Network Fundamentals 101", "2025-09-22", "infosys-network"],
+    ["Java OOPs Concepts", "2024-09-13", "infosys-java"],
+    ["Design Thinking", "2026-03-26", "infosys-design"],
+    ["2D Animation Course", "2026-09-07", "infosys-animation"],
+    ["Sustainability: Waste Reduction", "2026-10-19", "infosys-waste"],
+  ].map(([title, date, image]) => ({
+    image,
     title,
     date,
     kind: "Course completions",

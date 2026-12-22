@@ -1,10 +1,18 @@
-import { defineConfig } from "vite";
+import contributions from "./api/contributions.js";
+import { defineConfig, type PreviewServer, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
+function serveCalendar(server: PreviewServer | ViteDevServer) {
+  server.middlewares.use("/api/contributions", contributions);
+}
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: "github-calendar",
+      configureServer: serveCalendar,
+      configurePreviewServer: serveCalendar,
+    },
     {
       name: "preview-prerendered-pages",
       configurePreviewServer(server) {

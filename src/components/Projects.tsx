@@ -4,7 +4,7 @@ import {
   Link2,
   CodeXml,
   MailOpen,
-  ContactRound,
+  PersonStanding,
 } from "lucide-react";
 import { PROJECTS, PERSONAL_INFO, type Project } from "../data/portfolioData";
 import { ProjectArt } from "./ProjectArt";
@@ -34,7 +34,9 @@ export function Filters({
   );
 }
 function Artwork({ id }: { id: string }) {
-  const Icon = { synclab: CodeXml, inbox: MailOpen, avefold: ContactRound }[id];
+  const Icon = { synclab: CodeXml, inbox: MailOpen, humanpose: PersonStanding }[
+    id
+  ];
   if (!Icon) return <ProjectArt id={id} />;
   return (
     <div aria-hidden="true" className={"art print " + id}>
