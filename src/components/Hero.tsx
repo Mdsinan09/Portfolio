@@ -56,8 +56,9 @@ export function Hero() {
       <div className="summary">
         <strong>{me.role}</strong>
         <p>
-          I build tools that help developers test APIs and deploy software, and
-          I use AI to make printed lessons accessible.
+          I'm a Computer Science Engineering student focused on software
+          development, full-stack systems, and engineering practical technology
+          that solves real problems.
         </p>
         <div className="flex flex-wrap gap-3">
           <a className="pill gold" href="#work">
