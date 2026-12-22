@@ -260,21 +260,6 @@ export const SKILLS: Skill[] = [
   },
 ];
 
-export const CERTIFICATIONS = [
-  [
-    "JPMorgan · Quantitative Research",
-    "I modelled commodity prices and analysed credit risk.",
-  ],
-  [
-    "Deloitte · Technology",
-    "I normalised data and wrote a software development proposal for a client.",
-  ],
-  [
-    "Deloitte · Data Analytics",
-    "I analysed data as part of a forensic technology investigation.",
-  ],
-];
-
 export interface Credential {
   title: string;
   issuer: string;
@@ -283,9 +268,23 @@ export interface Credential {
   notes?: string;
   url?: string;
   image?: string;
+  doi?: string;
 }
 export const credentials: Credential[] = [
   {
+    title:
+      "AI Assistive Tutor for Visually Impaired Students Using OCR, Voice Assistance and Object Detection",
+    kind: "Publications",
+    issuer:
+      "International Scientific Journal of Engineering and Management · Vol. 5, Issue 6",
+    notes:
+      "Dr Surekha Byakod, Ranjitha S Shetty, Mohammed Sinan, Bhumika L and Manavi",
+    date: "2026-06",
+    image: "isjem",
+    doi: "10.55041/ISJEM07859",
+  },
+  {
+    image: "oracle",
     title: "Oracle Cloud Infrastructure Certified Architect Associate",
     issuer: "Oracle",
     date: "2026-12-02",
@@ -293,28 +292,71 @@ export const credentials: Credential[] = [
     notes: "Valid through 2 December 2028.",
   },
   {
+    image: "aws",
     title: "AWS Cloud Practitioner Essentials",
     issuer: "AWS Training and Certification",
     date: "2026-12-01",
     kind: "Course completions",
   },
   {
+    image: "ibm",
     title: "Artificial Intelligence Fundamentals",
     issuer: "IBM SkillsBuild",
     date: "2024-09-14",
     kind: "Digital badges",
     url: "https://www.credly.com/badges/57751397-b844-4446-a8db-9e42cdc08723",
   },
-  ...CERTIFICATIONS.map(([name, notes], i) => {
-    const [issuer, title] = name.split(" · ");
-    return {
-      issuer: issuer + " · Forage",
-      title,
-      notes,
-      kind: "Forage job simulations",
-      date: ["2026-07-23", "2026-07-04", "2026-07-21"][i],
-    };
-  }),
+  {
+    title:
+      "Multimodal AI Learning Assistant for Visually Impaired Students: Combining Visual Recognition, Text Extraction, and Pedagogical Support",
+    issuer:
+      "International Journal Research Publication Analysis · Vol. 2, Issue 12",
+    kind: "Publications",
+    date: "2026-12",
+    image: "ijrpa",
+    notes: "Mohammed Sinan · Manuscript 5597",
+  },
+  {
+    title: "Tech Triad 2025 · Ideathon",
+    issuer: "Dayananda Sagar Academy of Technology and Management",
+    kind: "Event participation",
+    date: "2025-11-12",
+    image: "triad",
+    notes: "Participated with team Visionary Coders.",
+  },
+  {
+    title: "HACK.IO · National Level Hackathon",
+    issuer: "K. S. School of Engineering and Management",
+    kind: "Event participation",
+    date: "2025-11-08",
+    image: "hackio",
+    notes: "Participated on 7–8 November 2025.",
+  },
+  {
+    title: "Quantitative Research",
+    issuer: "JPMorgan Chase · Forage",
+    kind: "Forage job simulations",
+    date: "2026-07-23",
+    image: "quant",
+    notes: "I modelled commodity prices and analysed credit risk.",
+  },
+  {
+    title: "Technology",
+    issuer: "Deloitte · Forage",
+    kind: "Forage job simulations",
+    date: "2026-07-04",
+    image: "technology",
+    notes:
+      "I normalised data and wrote a software development proposal for a client.",
+  },
+  {
+    title: "Data Analytics",
+    issuer: "Deloitte · Forage",
+    kind: "Forage job simulations",
+    date: "2026-07-21",
+    image: "analytics",
+    notes: "I analysed data as part of a forensic technology investigation.",
+  },
   ...[
     ["Learning CUDA 10 Programming", "2026-10-29"],
     ["Cloud Computing Fundamentals: Security", "2026-04-30"],

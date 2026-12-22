@@ -15,7 +15,7 @@ export const pages = {
     path: "/credentials",
     title: "Credentials — Mohammed Sinan",
     description:
-      "Browse Mohammed Sinan’s Oracle certification, course completions and Forage job simulations.",
+      "Browse Mohammed Sinan’s research publications, Oracle certification, course completions, Forage simulations and event participation.",
   },
   missing: {
     path: "/404",

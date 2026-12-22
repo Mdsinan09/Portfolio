@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight, Award, X } from "lucide-react";
+import { ArrowUpRight, Award, X, Maximize2 } from "lucide-react";
 import { credentials, type Credential } from "../data/portfolioData";
 import { Filters } from "./Projects";
 export function Credentials({ archive = false }) {
@@ -14,7 +14,7 @@ export function Credentials({ archive = false }) {
         .filter(
           (c) =>
             (kind === "All" || c.kind === kind) &&
-            [c.title, c.issuer, c.kind, c.date]
+            [c.title, c.issuer, c.kind, c.date, c.notes, c.doi]
               .join(" ")
               .toLowerCase()
               .includes(query.trim().toLowerCase()),
@@ -66,7 +66,30 @@ export function Credentials({ archive = false }) {
       <div>
         {rows.map((c) => (
           <div key={c.title} className="record">
-            <Award aria-hidden="true" />
+            {c.image ? (
+              <button
+                className="certificate"
+                aria-label={"Preview certificate for " + c.title}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  select(c);
+                  dialog.current?.showModal();
+                }}
+              >
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={`/credentials/${c.image}-thumb.webp`}
+                  alt=""
+                />
+                <span>
+                  <Maximize2 />
+                  Preview
+                </span>
+              </button>
+            ) : (
+              <Award aria-hidden="true" />
+            )}
             <div>
               <small>{c.kind}</small>
               <Title>{c.title}</Title>
@@ -74,21 +97,19 @@ export function Credentials({ archive = false }) {
                 {c.issuer} ·{" "}
                 <time dateTime={c.date}>
                   {new Date(c.date).toLocaleDateString("en-GB", {
-                    dateStyle: "medium",
+                    ...(c.date.length === 7
+                      ? { month: "long", year: "numeric" }
+                      : { dateStyle: "medium" }),
                     timeZone: "UTC",
                   })}
                 </time>
               </p>
               {c.notes && <p>{c.notes}</p>}
-              {c.image && (
-                <button
-                  onClick={() => {
-                    select(c);
-                    dialog.current?.showModal();
-                  }}
-                >
-                  Preview certificate
-                </button>
+              {c.doi && (
+                <a href={"https://doi.org/" + c.doi}>
+                  Read paper · {c.doi}
+                  <ArrowUpRight />
+                </a>
               )}
               {c.url && (
                 <a href={c.url}>
@@ -104,11 +125,38 @@ export function Credentials({ archive = false }) {
           </a>
         )}
       </div>
-      <dialog ref={dialog} aria-label="Certificate preview">
-        <button aria-label="Close" onClick={() => dialog.current?.close()}>
-          <X />
-        </button>
-        {selected && <img src={selected.image} alt={selected.title} />}
+      <dialog
+        ref={dialog}
+        aria-label="Certificate preview"
+        onClose={() => select(undefined)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        {selected && (
+          <div className="viewer">
+            <div className="heading">
+              <a
+                href={`/credentials/${selected.image}.webp`}
+                target="_blank"
+                rel="noopener"
+              >
+                Open full size <ArrowUpRight />
+              </a>
+              <button
+                className="circle"
+                aria-label="Close preview"
+                onClick={() => dialog.current?.close()}
+              >
+                <X />
+              </button>
+            </div>
+            <img
+              src={`/credentials/${selected.image}.webp`}
+              alt={selected.title + " — " + selected.issuer}
+            />
+          </div>
+        )}
       </dialog>
     </section>
   );

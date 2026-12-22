@@ -701,3 +701,80 @@ dialog img {
   margin: 0 0 12px;
   letter-spacing: -0.025em;
 }
+.certificate {
+  width: 124px;
+  flex: none;
+  align-self: flex-start;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+.catalog .certificate {
+  width: clamp(150px, 18vw, 230px);
+}
+.certificate img {
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 4px 10px var(--shadow);
+}
+.certificate span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+}
+.certificate svg {
+  width: 14px;
+}
+.certificate:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.viewer .heading {
+  margin-bottom: 10px;
+}
+.viewer img {
+  max-height: calc(90dvh - 96px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.record > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 610px) {
+  .record:has(.certificate) {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .certificate,
+  .catalog .certificate {
+    width: 100%;
+    position: relative;
+    background: var(--line);
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .certificate img {
+    width: 72%;
+    max-width: 248px;
+  }
+  .certificate span {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    border-radius: 30px;
+    background: var(--paper);
+    padding: 5px 12px;
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+  dialog {
+    padding: 8px;
+    max-width: 98vw;
+  }
+}

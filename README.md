@@ -20,7 +20,7 @@ The production build uses `scripts/prerender.mjs` to render the React page into 
 ## Galleries and deployment
 
 - The first three entries of PROJECTS appear on the homepage. Topics generate filters. Use stable IDs for links like `/projects#synclab`. The full gallery shows all six projects.
-- The first four credentials appear on the homepage. Use YYYY-MM-DD for issue dates. Set kind to the appropriate category. Only add verified items. Add a public verification URL via `url` or a publication-safe image via `image` to enable a dialog. Never commit personal paperwork or verification codes.
+- The first four credentials appear on the homepage. Use YYYY-MM-DD for issue dates. Set kind to the appropriate category. Only add verified items. Add a public verification URL via `url` or a publication-safe image name via `image` (place NAME.webp and NAME-thumb.webp in public/credentials) to enable a dialog. Never commit personal paperwork or verification codes.
 - Public GitHub activity uses a 15-minute browser cache of selected events from up to 100 public events. The chart is a sample, not a total commit count. No personal access token is required.
 - Page paths and titles are in `src/data/pages.ts`. When adding a page update App, the sitemap, preview routing and the build checks together. Vercel serves the generated index files and 404.html.
 - Check the branch deployment before merging. Keep production DNS and the canonical hostname unchanged.
