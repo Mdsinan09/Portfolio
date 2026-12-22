@@ -1,18 +1,23 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, Sun, Moon, Monitor, ArrowUpRight } from "lucide-react";
 
-const media = matchMedia("(prefers-color-scheme: dark)");
-const root = document.documentElement;
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
-  const [theme, setTheme] = useState(root.dataset.preference || "system");
-  const [systemDark, setSystemDark] = useState(media.matches);
+  const [theme, setTheme] = useState("system");
+  const [systemDark, setSystemDark] = useState(false);
   const themes = systemDark
     ? ["system", "light", "dark"]
     : ["system", "dark", "light"];
   const next = themes[(themes.indexOf(theme) + 1) % 3];
   useEffect(() => {
+    const root = document.documentElement;
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const saved = root.dataset.preference || "system";
+    if (theme !== saved) {
+      setTheme(saved);
+      return;
+    }
     function update() {
       setSystemDark(media.matches);
       root.dataset.theme =
@@ -69,6 +74,7 @@ export function Navbar() {
           title={label}
           aria-label={label}
           onClick={() => {
+            document.documentElement.dataset.preference = next;
             setTheme(next);
             try {
               localStorage.setItem("theme", next);

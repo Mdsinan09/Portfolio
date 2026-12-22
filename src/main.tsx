@@ -4,9 +4,16 @@ import { Analytics } from "@vercel/analytics/react";
 import App from "./App.tsx";
 import "./index.css";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!;
+const page = (
   <React.StrictMode>
     <App />
     {!["localhost", "127.0.0.1"].includes(location.hostname) && <Analytics />}
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, page);
+} else {
+  ReactDOM.createRoot(root).render(page);
+}

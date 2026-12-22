@@ -43,7 +43,6 @@ export function Hero() {
       </h1>
       <figure>
         <img
-          fetchPriority="high"
           src="/images/sinan.webp"
           width="840"
           height="889"
